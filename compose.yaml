@@ -1,6 +1,6 @@
 services:
   api:
-    image: devops-course:base
+    image: devops-student:v1
     pull_policy: never
     environment:
       ROLE: api
@@ -13,7 +13,7 @@ services:
       timeout: 3s
       retries: 10
   web:
-    image: devops-course:base
+    image: devops-student:v1
     pull_policy: never
     environment:
       ROLE: web
