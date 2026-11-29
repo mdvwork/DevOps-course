@@ -1,0 +1,13 @@
+---
+- hosts: localhost
+  connection: local
+  vars:
+    workshop_message: "Группа ИТ 9-24-2БЭ, код 19022008"
+  tasks:
+    - name: Create banner file
+      ansible.builtin.copy:
+        content: "{{ workshop_message }}\n"
+        dest: /data/banner.txt
+        mode: '0644'
+        owner: 10001
+        group: 10001
