@@ -1,0 +1,9 @@
+FROM python:3.13-slim-bookworm
+WORKDIR /app
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+COPY app.py index.html ./
+RUN mkdir /data && chown 10001:10001 /data
+USER 10002:10002
+EXPOSE 8000
+LABEL course.student=25122006
+CMD ["python", "app.py"]   
